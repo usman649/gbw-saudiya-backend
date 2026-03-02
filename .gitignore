@@ -167,3 +167,4 @@ cython_debug/
 # Media files
 media/
 store-media/
+staticfiles/
