@@ -31,9 +31,9 @@ class MessageAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("id","name","price","category","rate")
-    list_filter = ("id","name","price","category","rate")
-    search_fields = ("id","name","price","category","rate")
+    list_display = ("id","name","price","category","rate","code")
+    list_filter = ("id","name","price","category","rate","code")
+    search_fields = ("id","name","price","category","rate","code")
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
