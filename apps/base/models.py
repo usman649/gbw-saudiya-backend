@@ -22,7 +22,7 @@ class Banner(CreatedUpdatedAbstractModel):
 class Product(CreatedUpdatedAbstractModel):
    name = models.CharField(max_length=255,blank=True, null=True)
    description = models.TextField(blank=True, null=True)
-   price = models.DecimalField(max_digits=12, decimal_places=4, blank=True, null=True)
+   price = models.DecimalField(max_digits=12, decimal_places=5, blank=True, null=True)
    code = models.CharField(max_length=255, blank=True, null=True)
    image = models.ImageField(upload_to="users/", blank=True, null=True)
    category = models.ForeignKey("Category", on_delete=models.CASCADE, blank=True, null=True)
