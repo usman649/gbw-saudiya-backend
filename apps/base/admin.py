@@ -7,7 +7,8 @@ from .models import (
     Category,
     AboutUs,
     Statistics,
-    Order
+    Order,
+    OrderItem,
 )
 
 @admin.register(Banner)
@@ -30,9 +31,9 @@ class MessageAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("id","name","price","category","rate")
-    list_filter = ("id","name","price","category","rate")
-    search_fields = ("id","name","price","category","rate")
+    list_display = ("id","name","price","category","rate","code")
+    list_filter = ("id","name","price","category","rate","code")
+    search_fields = ("id","name","price","category","rate","code")
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
@@ -57,3 +58,9 @@ class OrderAdmin(admin.ModelAdmin):
     list_display = ("id","full_name","email","phone_number","address","description")
     list_filter = ("id","full_name","email","phone_number","address",)
     search_fields = ("id","full_name","email","phone_number","address","description")
+
+@admin.register(OrderItem)
+class OrderItemAdmin(admin.ModelAdmin):
+    list_display = ("id","order","product","quantity")
+    list_filter = ("id","order","product","quantity")
+    search_fields = ("id","order","product","quantity")
