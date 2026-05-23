@@ -15,30 +15,15 @@ from django.conf import settings
 class BannerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Banner
-        fields = ["id", "title", "description", "first_image","second_image"]
+        fields = ["id", "title", "description", "first_image","second_image","video"]
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        request = self.context.get('request')
-        language = 'ru'
-        if request and request.META.get('HTTP_ACCEPT_LANGUAGE') in settings.MODELTRANSLATION_LANGUAGES:
-            language = request.META.get('HTTP_ACCEPT_LANGUAGE')
-        self.fields['title'] = serializers.CharField(source=f'title_{language}')
-        self.fields['description'] = serializers.CharField(source=f'description_{language}')
 
 
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = ["id","name","price","image","category","rate","is_available"]
+        fields = ["id","name","price","image","category","rate","is_available","description"]
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        request = self.context.get('request')
-        language = 'ru'
-        if request and request.META.get('HTTP_ACCEPT_LANGUAGE') in settings.MODELTRANSLATION_LANGUAGES:
-            language = request.META.get('HTTP_ACCEPT_LANGUAGE')
-        self.fields['name'] = serializers.CharField(source=f'name_{language}')
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -46,13 +31,9 @@ class CategorySerializer(serializers.ModelSerializer):
         model = Category
         fields = ["id","name","image"]
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        request = self.context.get('request')
-        language = 'ru'
-        if request and request.META.get('HTTP_ACCEPT_LANGUAGE') in settings.MODELTRANSLATION_LANGUAGES:
-            language = request.META.get('HTTP_ACCEPT_LANGUAGE')
-        self.fields['name'] = serializers.CharField(source=f'name_{language}')
+class CategoryDetailSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField()
 
 
 class SponsorshipSerializer(serializers.ModelSerializer):
@@ -73,11 +54,14 @@ class StatisticsSerializer(serializers.ModelSerializer):
         fields = ["id","name","number"]
 
 
+
 class AboutUsSerializer(serializers.ModelSerializer):
     statistics = StatisticsSerializer(many=True,read_only=True)
     class Meta:
         model = AboutUs
         fields = ["id","name","subtitle","statistics","description","image","employer_image"]
+
+
 
 
 class OrderSerializer(serializers.ModelSerializer):
